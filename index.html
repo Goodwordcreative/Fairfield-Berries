@@ -544,30 +544,6 @@
         </div>
       </div>
     </footer>
-    <script>
-      document.querySelector(".menu-toggle")?.addEventListener("click", (e) => {
-        const nav = document.querySelector(".site-nav");
-        nav.classList.toggle("open");
-        e.currentTarget.setAttribute("aria-expanded", nav.classList.contains("open"));
-      });
-      document.querySelectorAll(".site-nav a").forEach((a) =>
-        a.addEventListener("click", () => {
-          document.querySelector(".site-nav")?.classList.remove("open");
-          document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
-        }),
-      );
-      document.querySelectorAll("[data-carousel]").forEach((b) =>
-        b.addEventListener("click", () => {
-          const t = document.getElementById(b.dataset.carousel);
-          const c = t?.firstElementChild;
-          if (!c) return;
-          const gap = parseFloat(getComputedStyle(t).gap) || 14;
-          t.scrollBy({
-            left: Number(b.dataset.direction) * (c.getBoundingClientRect().width + gap),
-            behavior: "smooth",
-          });
-        }),
-      );
-    </script>
+    <script src="site.js"></script>
   </body>
 </html>
