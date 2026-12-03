@@ -2,7 +2,9 @@
 
 The website for Fairfield Berries, a pick your own berry farm and farm shop at 292 Wakefield-Kohatu Highway, Wai-iti, just south of Wakefield in Tasman. It's plain HTML, CSS and a little JavaScript, with no build step. Open any `.html` file in a browser and it works.
 
-Preview: https://goodwordcreative.github.io/Fairfield-Berries/
+Live address (from launch): https://fairfieldberries.co.nz/
+
+Preview: https://fairfield-berries.pages.dev/ (Cloudflare Pages builds `main` here, and every pushed branch gets its own preview address).
 
 ## Pages
 
@@ -33,7 +35,7 @@ The menu is copied into every page, so **if you change the menu, change it on ev
 
 Every page has:
 - **A unique `<title>` and `<meta name="description">`.** These are what Google shows in search results. Keep titles under about 60 characters and descriptions under about 155.
-- **A canonical link** (`<link rel="canonical">`), which tells Google the one true address of the page.
+- **A canonical link** (`<link rel="canonical">`), which tells Google the one true address of the page. Canonical links and `sitemap.xml` leave off `.html` (for example `https://fairfieldberries.co.nz/prices`), because Cloudflare Pages redirects `prices.html` to `prices` and Google should be pointed straight at the final address. Links between pages can keep `.html`, so the files still open on your own computer.
 - **Open Graph tags** (`og:title`, `og:image` and so on), which control the preview card when someone shares the link on Facebook or in Messenger. The share photo is `public/images/og-fairfield-berries.jpg` (1200 × 630).
 - **One `<h1>`**, then `<h2>`s for sections and `<h3>`s inside those. Don't skip levels.
 - **Alt text on every photo**, describing what's in it. Decorative artwork has `alt=""`.
@@ -67,11 +69,17 @@ Until that's fixed, the blog shows a "Fairfield Berries on Facebook" panel with 
 3. Remove the `<!--` and `-->` around the `<div class="fb-feed">` block.
 4. Check it shows posts in a browser. Some browsers and ad blockers hide Facebook, so a link to the page always shows underneath.
 
-## Launch checklist (when the site moves to its real domain)
+## Launch checklist
 
-1. On every page, delete the `<meta name="robots" content="noindex, nofollow">` line and the comment above it. Keep the `noindex` on `404.html` and `blog-post-template.html`.
-2. Find and replace `https://goodwordcreative.github.io/Fairfield-Berries/` with the real address (for example `https://fairfieldberries.co.nz/`) in every `.html` file, `sitemap.xml` and `robots.txt`.
-3. Submit the sitemap in Google Search Console, and update the website link on the Google Business Profile and Facebook page.
+Already done: every canonical link, share tag, the business details, `sitemap.xml` and `robots.txt` point at `https://fairfieldberries.co.nz/`, and `_headers` keeps the `*.pages.dev` preview copies out of Google.
+
+On launch day:
+
+1. Connect the domain: in Cloudflare, add `fairfieldberries.co.nz` and `www.fairfieldberries.co.nz` as custom domains on the `fairfield-berries` Pages project, with `www` redirecting to the bare domain.
+2. Merge the `josh/launch-switch` pull request. It deletes the `<meta name="robots" content="noindex, nofollow">` line from every page (keeping it on `404.html` and `blog-post-template.html`).
+3. Turn off GitHub Pages for this repository (Settings > Pages), so the old `goodwordcreative.github.io` copy stops being a second version of the site.
+4. Send a test message from the Find Us form on the real domain. FormSubmit emails fairfieldberries@gmail.com a one-time "activate" link; click it, and messages flow from then on.
+5. Submit the sitemap in Google Search Console, turn on Cloudflare Web Analytics for the Pages project, and update the website link on the Google Business Profile and the Facebook and Instagram pages.
 
 ## Working together
 
