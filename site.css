@@ -680,3 +680,25 @@ body{overflow-x:hidden}
 /* Show the complete Footer 2 photo width; never crop berry rows at its left/right edges. */
 .social-panel-triptych>.social-panel-image{background:#e6e9df!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .social-panel-triptych>.social-panel-image img{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important}
+
+/* Mobile: let the panoramic Footer 2 image set its own height, without letterboxing */
+@media (max-width:700px){
+ .social-panel.social-panel-triptych>.social-panel-image{
+   display:block!important;
+   height:auto!important;
+   min-height:0!important;
+   max-height:none!important;
+   aspect-ratio:auto!important;
+   background:transparent!important;
+   overflow:hidden!important;
+   border-radius:12px!important;
+ }
+ .social-panel.social-panel-triptych>.social-panel-image img{
+   display:block!important;
+   width:100%!important;
+   height:auto!important;
+   max-height:none!important;
+   object-fit:contain!important;
+   object-position:center center!important;
+ }
+}
