@@ -2853,3 +2853,27 @@ body {
 
 /* Show more sky in the Farm Shop entrance hero without changing Pick Your Own. */
 .farm-shop-hero-photo{object-position:center center !important}
+
+/* Contact form status line (Find Us). */
+.message-form .form-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 700;
+  color: #2f6b3a;
+}
+.message-form .form-status.is-error {
+  color: #a3243f;
+}
+.message-form button[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Footer links: at least 24px tall so they're easy to tap on a phone. */
+.footer-page-links a,
+.footer-social a,
+.footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}

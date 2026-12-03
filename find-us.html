@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="styles.css?v=20261113-10" />
-    <link rel="stylesheet" href="site.css?v=13" />
+    <link rel="stylesheet" href="site.css?v=14" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -321,11 +321,32 @@
             <div class="contact-section">
               <h3>Send us a message</h3>
               <p>Write an enquiry and your email app will open with it ready to send.</p>
-              <form class="message-form" id="contact-message">
+              <!-- The form posts to FormSubmit, which emails it to fairfieldberries@gmail.com.
+                   The first message from each web address sends Elise a one-time "activate" email. -->
+              <form
+                class="message-form"
+                id="contact-message"
+                action="https://formsubmit.co/fairfieldberries@gmail.com"
+                method="POST"
+              >
+                <input type="hidden" name="_subject" value="Fairfield Berries website enquiry" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_next" value="" />
+                <!-- Spam trap: hidden from people, filled in only by bots, and FormSubmit drops those. -->
+                <input
+                  type="text"
+                  name="_honey"
+                  tabindex="-1"
+                  autocomplete="off"
+                  aria-hidden="true"
+                  style="position: absolute; left: -9999px"
+                />
                 <label>Your name<input name="name" required autocomplete="name" /></label
                 ><label>Your email<input name="email" type="email" required autocomplete="email" /></label
                 ><label>Your message<textarea name="message" required></textarea></label
-                ><button type="submit" class="button">Write email to Fairfield Berries</button>
+                ><button type="submit" class="button">Send message</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
               </form>
             </div>
             <figure class="contact-photo">

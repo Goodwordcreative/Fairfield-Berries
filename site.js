@@ -33,27 +33,54 @@
     }),
   );
 
-  // Contact form: opens the visitor's email app with the message filled in
+  // Contact form: sends through FormSubmit, which emails the farm. If that fails,
+  // it falls back to opening the visitor's email app with the message filled in.
   const form = document.getElementById("contact-message");
-  if (form)
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const subject = "Fairfield Berries website enquiry";
-      const body = [
-        "Name: " + data.get("name"),
-        "Email: " + data.get("email"),
-        "",
-        "Message:",
-        data.get("message"),
-      ].join("\n");
+  if (form) {
+    const status = form.querySelector(".form-status");
+    const button = form.querySelector('button[type="submit"]');
+    const say = (text, ok) => {
+      status.textContent = text;
+      status.classList.toggle("is-error", !ok);
+    };
+    // Without JavaScript, FormSubmit sends the visitor back here with ?sent=1
+    form.elements._next.value = location.origin + location.pathname + "?sent=1";
+    if (new URLSearchParams(location.search).has("sent"))
+      say("Thanks, your message is on its way. We'll reply by email.", true);
+    const openEmailApp = (data) => {
+      const body = ["Name: " + data.name, "Email: " + data.email, "", "Message:", data.message].join("\n");
       window.location.href =
         "mailto:fairfieldberries@gmail.com?subject=" +
-        encodeURIComponent(subject) +
+        encodeURIComponent("Fairfield Berries website enquiry") +
         "&body=" +
         encodeURIComponent(body);
+    };
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form));
+      if (data._honey) return;
+      data._replyto = data.email;
+      button.disabled = true;
+      say("Sending...", true);
+      try {
+        const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const reply = await res.json().catch(() => ({}));
+        if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message || res.status);
+        form.reset();
+        say("Thanks, your message is on its way. We'll reply by email.", true);
+      } catch (error) {
+        say("That didn't send, so we've opened your email app with your message in it instead.", false);
+        openEmailApp(data);
+      } finally {
+        button.disabled = false;
+      }
     });
+  }
 
   // Facebook feed: Facebook draws the feed at a fixed width, so match it to the space on screen
   document.querySelectorAll(".fb-feed-frame iframe").forEach((frame) => {
