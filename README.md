@@ -37,7 +37,7 @@ Every page has:
 - **Open Graph tags** (`og:title`, `og:image` and so on), which control the preview card when someone shares the link on Facebook or in Messenger. The share photo is `public/images/og-fairfield-berries.jpg` (1200 × 630).
 - **One `<h1>`**, then `<h2>`s for sections and `<h3>`s inside those. Don't skip levels.
 - **Alt text on every photo**, describing what's in it. Decorative artwork has `alt=""`.
-- **Structured data** (the `application/ld+json` blocks). The home page and Find Us describe the business (name, address, phone, socials) in a format Google reads directly. Inner pages carry a breadcrumb. The opening hours are in there too (`openingHoursSpecification`), with the date each season starts and ends. Update them in both index.html and find-us.html when the hours change.
+- **Structured data** (the `application/ld+json` blocks). The home page and Find Us describe the business (name, address, phone, socials) in a format Google reads directly. Inner pages carry a breadcrumb. The opening hours are in there too (`openingHoursSpecification`), with the date each season starts and ends. Update them in both index.html and find-us.html when the hours change. Christmas Day and New Year's Day closures are in `specialOpeningHoursSpecification`.
 - **A skip link** ("Skip to content") for keyboard users. Press Tab on any page to see it.
 
 The site also has `sitemap.xml` (a list of every page for Google) and `robots.txt`.
@@ -46,11 +46,7 @@ Photos were resized from phone originals (up to 9 MB each) to at most 2000 px, a
 
 ## Still to come from Elise
 
-Search the pages for **"to be confirmed"** to find every gap:
-- Opening hours and what's being picked this season (home page "Find Fairfield Berries", FAQ)
-- Prices for pick your own, berries and ice cream (Prices page)
-- More of the Our Story text, and a photo
-- The farm shop product list
+As of 3 December no page says "to be confirmed": Bridget's pages carry Elise's opening hours, prices and story. Still open:
 - Whether Specials should be its own page or posts on the Blog
 
 ## Adding a blog post
@@ -64,9 +60,9 @@ Search the pages for **"to be confirmed"** to find every gap:
 
 The live feed uses Facebook's Page Plugin (an `<iframe>`), which updates itself whenever the farm posts. **It's switched off for now.** For facebook.com/fairfieldberries, Facebook only sends the Page header and no posts. The same code shows posts for other Pages, so the cause is a setting on the Page itself, most likely an age or country restriction.
 
-Until that's fixed, the home page and blog show a "Fairfield Berries on Facebook" panel with a link to the page. To switch the feed back on, once Elise has checked Settings > Page setup > Age and Country restrictions on the Facebook page:
+Until that's fixed, the blog shows a "Fairfield Berries on Facebook" panel with a link to the page. To switch the feed back on, once Elise has checked Settings > Page setup > Age and Country restrictions on the Facebook page:
 
-1. In `index.html` and `blog.html`, find the comment `LIVE FEED SWITCHED OFF`.
+1. In `blog.html`, find the comment `LIVE FEED SWITCHED OFF`.
 2. Delete the `<div class="social-panel fb-follow">` panel under it.
 3. Remove the `<!--` and `-->` around the `<div class="fb-feed">` block.
 4. Check it shows posts in a browser. Some browsers and ad blockers hide Facebook, so a link to the page always shows underneath.
