@@ -676,3 +676,7 @@ body{overflow-x:hidden}
 
 /* Home Explore card: centre the cone horizontally and keep its tip visible */
 .option-a .offer-card .offer-photo.icecream-photo img{object-position:50% 0%!important}
+
+/* Show the complete Footer 2 photo width; never crop berry rows at its left/right edges. */
+.social-panel-triptych>.social-panel-image{background:#e6e9df!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.social-panel-triptych>.social-panel-image img{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important}
