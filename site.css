@@ -436,3 +436,8 @@ body{overflow-x:hidden}
 .social-panel-family .social-family-banner{grid-column:1/-1;width:min(100%,860px);margin:0 auto 20px}
 .social-panel-family .social-family-banner img{display:block;width:100%;height:clamp(180px,24vw,330px);object-fit:cover;object-position:center 55%;border-radius:20px}
 @media(max-width:720px){.social-panel-family .social-family-banner img{height:200px;object-position:center 56%}}
+
+/* Keep ice cream cone tops visible and preserve full figures in the family feature */
+#icecream .shop-photo-quad img:first-child{object-position:center 18%!important}
+.social-panel-family .social-family-banner img{height:clamp(280px,40vw,430px);object-position:center 55%}
+@media(max-width:720px){.social-panel-family .social-family-banner img{height:260px;object-position:center 55%}}
