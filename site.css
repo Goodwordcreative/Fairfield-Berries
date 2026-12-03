@@ -526,3 +526,86 @@ body{overflow-x:hidden}
  .social-panel-triptych>.social-panel-image{grid-column:1!important;grid-row:3!important;height:165px!important}
  .social-panel-triptych>.button{grid-column:1!important;grid-row:4!important;justify-self:stretch!important}
 }
+
+/* Compact image-led farm updates strip (desktop) */
+@media (min-width: 701px){
+  .social-panel.social-panel-triptych{
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    column-gap:0!important;
+    row-gap:2px!important;
+    min-height:160px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    align-items:center!important;
+  }
+  .social-panel-triptych>h2,
+  .social-panel-triptych>p,
+  .social-panel-triptych>.button{
+    grid-column:1!important;
+    margin-left:clamp(15px,2vw,30px)!important;
+    margin-right:clamp(12px,2vw,24px)!important;
+    min-width:0!important;
+  }
+  .social-panel-triptych>h2{
+    grid-row:1!important;
+    align-self:end!important;
+    margin-top:12px!important;
+    font-size:clamp(21px,2vw,30px)!important;
+    line-height:1.12!important;
+  }
+  .social-panel-triptych>p{
+    grid-row:2!important;
+    font-size:clamp(12px,1.12vw,17px)!important;
+    line-height:1.32!important;
+    align-self:center!important;
+    margin-top:4px!important;
+    margin-bottom:3px!important;
+  }
+  .social-panel-triptych>.button{
+    grid-row:3!important;
+    justify-self:start!important;
+    align-self:start!important;
+    font-size:clamp(12px,1.05vw,16px)!important;
+    padding:9px 16px!important;
+    margin-top:4px!important;
+    margin-bottom:12px!important;
+    line-height:1.15!important;
+  }
+  .social-panel-triptych>.social-panel-image{
+    grid-column:2!important;
+    grid-row:1/4!important;
+    align-self:stretch!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:160px!important;
+    max-height:none!important;
+    margin:0!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+  }
+  .social-panel-triptych>.social-panel-image img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
+@media (max-width:700px){
+  .social-panel.social-panel-triptych{
+    grid-template-columns:1fr!important;
+    grid-template-rows:auto auto auto!important;
+    padding:15px!important;
+    gap:9px!important;
+  }
+  .social-panel-triptych>h2{grid-row:1!important;grid-column:1!important}
+  .social-panel-triptych>p{grid-row:2!important;grid-column:1!important}
+  .social-panel-triptych>.social-panel-image{
+    grid-row:3!important;
+    grid-column:1!important;
+    height:155px!important;
+    min-height:0!important;
+    border-radius:12px!important;
+  }
+  .social-panel-triptych>.button{grid-row:4!important;grid-column:1!important}
+}
