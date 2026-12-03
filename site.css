@@ -841,3 +841,19 @@ body{overflow-x:hidden}
 @media (min-width:901px) {
   .detail-nav a[href="#icecream"] img { object-position: center top !important; }
 }
+
+/* Entrance photography refresh: show the entire roadside sign and driveway. */
+@media (min-width:951px){
+ .option-a .visit-simple .visit-summary{grid-template-columns:minmax(0,.98fr) minmax(0,1.32fr);gap:24px;align-items:start}
+}
+.option-a .visit-simple .visit-summary-photo{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;position:static;display:block}
+.option-a .visit-simple .visit-summary-copy{min-width:0}
+.option-a .visit-simple .winter-note a{white-space:nowrap}
+.farm-entrance-section .farm-entrance-photo{object-fit:cover;object-position:center 50%;height:340px}
+@media (max-width:950px){
+ .option-a .visit-simple .visit-summary{grid-template-columns:minmax(0,1fr);gap:22px}
+ .option-a .visit-simple .visit-summary-photo{width:100%;max-width:720px;margin-inline:auto}
+}
+@media (max-width:700px){
+ .farm-entrance-section .farm-entrance-photo{height:245px}
+}
