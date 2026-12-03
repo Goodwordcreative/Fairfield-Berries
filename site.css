@@ -305,7 +305,7 @@ body{overflow-x:hidden}
 #icecream .flavour-chips li:nth-child(9){background:#fff1c2;color:#765516}
 #icecream .flavour-chips li:nth-child(10){background:#dfc1d1;color:#66324c}
 .local-food-heading{margin-top:48px!important;padding-top:12px}
-#local .split-photo{object-position:center 30%}
+#local .split-photo{object-position:center 45%}
 @media(max-width:900px){.site-nav{font-size:14px}}
 @media(max-width:700px){.inner-hero h1{font-size:clamp(34px,8vw,46px)!important}.offsite-label{font-size:12px}.local-food-heading{margin-top:32px!important}}
 
