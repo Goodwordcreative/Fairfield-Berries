@@ -35,7 +35,7 @@ The menu is copied into every page, so **if you change the menu, change it on ev
 
 Every page has:
 - **A unique `<title>` and `<meta name="description">`.** These are what Google shows in search results. Keep titles under about 60 characters and descriptions under about 155.
-- **A canonical link** (`<link rel="canonical">`), which tells Google the one true address of the page.
+- **A canonical link** (`<link rel="canonical">`), which tells Google the one true address of the page. Canonical links and `sitemap.xml` leave off `.html` (for example `https://fairfieldberries.co.nz/prices`), because Cloudflare Pages redirects `prices.html` to `prices` and Google should be pointed straight at the final address. Links between pages can keep `.html`, so the files still open on your own computer.
 - **Open Graph tags** (`og:title`, `og:image` and so on), which control the preview card when someone shares the link on Facebook or in Messenger. The share photo is `public/images/og-fairfield-berries.jpg` (1200 × 630).
 - **One `<h1>`**, then `<h2>`s for sections and `<h3>`s inside those. Don't skip levels.
 - **Alt text on every photo**, describing what's in it. Decorative artwork has `alt=""`.
