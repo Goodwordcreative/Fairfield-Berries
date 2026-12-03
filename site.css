@@ -705,3 +705,27 @@ body{overflow-x:hidden}
 
 /* Home Explore ice cream: move the cone right within its oval, on mobile and desktop. */
 .option-a .offer-card .offer-photo.icecream-photo img{transform:translateX(9%) scale(1.1)!important;transform-origin:center top!important}
+
+/* Desktop farm updates: remove image letterboxing and let the wide photo fill the free area */
+@media (min-width: 701px) {
+  .social-panel.social-panel-triptych > .social-panel-image {
+    right:0!important;
+    left:auto!important;
+    top:0!important;
+    bottom:0!important;
+    width:56%!important;
+    height:100%!important;
+    max-width:none!important;
+    min-height:0!important;
+    display:block!important;
+    background:transparent!important;
+    overflow:hidden!important;
+  }
+  .social-panel.social-panel-triptych > .social-panel-image img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
