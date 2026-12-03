@@ -1,7 +1,6 @@
 # Lets search engines read every page.
-# Until launch, each page also carries <meta name="robots" content="noindex">, and the
-# Cloudflare preview addresses (*.pages.dev) send a noindex header (see _headers), so
-# only https://fairfieldberries.co.nz/ ends up in Google.
+# The Cloudflare preview addresses (*.pages.dev) send a noindex header (see _headers),
+# so only https://fairfieldberries.co.nz/ ends up in Google.
 User-agent: *
 Allow: /
 
