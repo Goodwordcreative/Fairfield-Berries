@@ -729,3 +729,55 @@ body{overflow-x:hidden}
     object-position:center!important;
   }
 }
+
+
+/* 2026-12-03 — farm update photo inset to match approved reference.
+   Keep the existing Footer 2 photograph, with soft corners and pink space on every side. */
+@media (min-width:701px) {
+  .social-panel.social-panel-triptych {
+    height:clamp(254px,20vw,310px)!important;
+    max-height:none!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    padding:18px!important;
+    column-gap:24px!important;
+  }
+  .social-panel.social-panel-triptych > h2,
+  .social-panel.social-panel-triptych > p,
+  .social-panel.social-panel-triptych > .button {
+    margin-left:clamp(12px,1.6vw,26px)!important;
+  }
+  .social-panel.social-panel-triptych > .social-panel-image {
+    position:relative!important;
+    grid-column:2!important;
+    grid-row:1/4!important;
+    inset:auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    background:transparent!important;
+    border-radius:18px!important;
+    overflow:hidden!important;
+    align-self:stretch!important;
+  }
+  .social-panel.social-panel-triptych > .social-panel-image img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
+@media (max-width:700px) {
+  .social-panel.social-panel-triptych > .social-panel-image {
+    border-radius:16px!important;
+    background:transparent!important;
+    overflow:hidden!important;
+  }
+  .social-panel.social-panel-triptych > .social-panel-image img {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    object-fit:cover!important;
+  }
+}
