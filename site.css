@@ -859,4 +859,4 @@ body{overflow-x:hidden}
 }
 
 /* Show more sky in the Farm Shop entrance hero without changing Pick Your Own. */
-.farm-shop-hero-photo{object-position:center 38% !important}
+.farm-shop-hero-photo{object-position:center center !important}
