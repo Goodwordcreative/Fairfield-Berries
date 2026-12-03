@@ -836,3 +836,8 @@ body{overflow-x:hidden}
     object-position:center top !important;
   }
 }
+
+/* Farm Shop navigation: show the tops of all three ice cream cones in the desktop card. */
+@media (min-width:901px) {
+  .detail-nav a[href="#icecream"] img { object-position: center top !important; }
+}
