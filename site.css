@@ -822,3 +822,6 @@ body{overflow-x:hidden}
 
 /* Slightly raise the top-left children's photograph within the ice cream photo grid. */
 #icecream .shop-photo-quad img:first-child{object-position:center 28%!important}
+
+/* Centre the homepage ice cream in its oval; override the old translated/zoomed crop. */
+.option-a .offer-card .offer-photo.icecream-photo img{transform:none!important;transform-origin:center center!important;object-fit:cover!important;object-position:50% 50%!important}
