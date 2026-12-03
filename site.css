@@ -395,3 +395,37 @@ body{overflow-x:hidden}
 
 /* Space between public holiday notice and winter frozen berry notice on desktop */
 @media(min-width:721px){#opening-hours .season-note{margin-bottom:24px!important}#opening-hours .winter-note{margin-top:24px!important}}
+
+/* Fairfield photo refresh: desktop and mobile */
+.footer-page-links{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+.footer-page-links a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:750}
+.footer-page-links a:hover,.footer-page-links a:focus-visible{opacity:.8}
+.pyo-hero-photo{object-fit:cover!important;object-position:center 73%!important}
+#icecream .shop-photo-quad img:first-child{object-position:center 37%!important}
+#icecream .shop-photo-quad img{object-fit:cover}
+.price-grid img[src*="IMG_5247"],#icecream-prices img[src*="IMG_5247"]{object-fit:cover!important;object-position:center 34%!important}
+.faq-visual-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);gap:26px;align-items:start}
+.faq-visual-layout>.faq-list{min-width:0}
+.faq-photo-rail{display:flex;flex-direction:column;gap:18px;align-self:stretch}
+.faq-photo-rail img{display:block;width:100%;height:245px;object-fit:cover;border-radius:24px}
+.faq-photo-rail img:first-child{height:340px;object-position:center 54%}
+.faq-visual-layout>.faq-contact-actions{grid-column:1/-1}
+.contact-message-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:25px;margin-top:34px}
+.contact-message-layout .contact-section{min-width:0}
+.contact-photo{margin:0;min-height:400px}
+.contact-photo img{width:100%;height:100%;max-height:690px;min-height:400px;object-fit:cover;object-position:center;border-radius:24px}
+#drone-track img{object-position:center}
+@media(max-width:850px){
+ .faq-visual-layout{grid-template-columns:1fr}
+ .faq-photo-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .faq-photo-rail img,.faq-photo-rail img:first-child{width:100%;height:155px;object-fit:cover}
+ .contact-message-layout{grid-template-columns:1fr}
+ .contact-photo,.contact-photo img{min-height:260px;max-height:360px}
+}
+@media(max-width:520px){
+ .faq-photo-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .faq-photo-rail img:last-child{display:none}
+ .faq-photo-rail img,.faq-photo-rail img:first-child{height:130px}
+ .footer-page-links{gap:9px}
+ .pyo-hero-photo{object-position:center 70%!important}
+}
