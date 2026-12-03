@@ -702,3 +702,6 @@ body{overflow-x:hidden}
    object-position:center center!important;
  }
 }
+
+/* Home Explore ice cream: move the cone right within its oval, on mobile and desktop. */
+.option-a .offer-card .offer-photo.icecream-photo img{transform:translateX(9%) scale(1.1)!important;transform-origin:center top!important}
