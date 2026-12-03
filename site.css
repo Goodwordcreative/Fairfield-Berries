@@ -819,3 +819,6 @@ body{overflow-x:hidden}
     object-position:center!important;
   }
 }
+
+/* Slightly raise the top-left children's photograph within the ice cream photo grid. */
+#icecream .shop-photo-quad img:first-child{object-position:center 28%!important}
