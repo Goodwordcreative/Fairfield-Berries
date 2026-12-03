@@ -825,3 +825,12 @@ body{overflow-x:hidden}
 
 /* Centre the homepage ice cream in its oval; override the old translated/zoomed crop. */
 .option-a .offer-card .offer-photo.icecream-photo img{transform:none!important;transform-origin:center center!important;object-fit:cover!important;object-position:50% 50%!important}
+
+/* FAQ mobile photos: keep aerial photo level with the strawberry photo; crop its lower portion. */
+@media (max-width:520px) {
+  .faq-photo-rail img:first-child {
+    height:130px !important;
+    object-fit:cover !important;
+    object-position:center top !important;
+  }
+}
