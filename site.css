@@ -429,3 +429,10 @@ body{overflow-x:hidden}
  .footer-page-links{gap:9px}
  .pyo-hero-photo{object-position:center 70%!important}
 }
+
+/* Photo refinements and FAQ family feature */
+#icecream-prices .price-photo img{object-position:center 30%!important}
+#icecream .shop-photo-quad img:first-child{object-position:center 57%!important}
+.social-panel-family .social-family-banner{grid-column:1/-1;width:min(100%,860px);margin:0 auto 20px}
+.social-panel-family .social-family-banner img{display:block;width:100%;height:clamp(180px,24vw,330px);object-fit:cover;object-position:center 55%;border-radius:20px}
+@media(max-width:720px){.social-panel-family .social-family-banner img{height:200px;object-position:center 56%}}
