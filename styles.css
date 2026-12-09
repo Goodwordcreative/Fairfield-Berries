@@ -877,11 +877,11 @@ section {
   border-color: #dfedce;
   background: #dfedce;
 }
-.option-a .offer-card:nth-child(3) .offer-photo {
+.option-a .offer-card:nth-child(4) .offer-photo {
   border-color: #ffcada;
   background: #ffcada;
 }
-.option-a .offer-card:nth-child(4) .offer-photo {
+.option-a .offer-card:nth-child(3) .offer-photo {
   border-color: #dbe8f3;
   background: #dbe8f3;
 }
@@ -943,10 +943,10 @@ section {
 .option-a .offer-card:nth-child(2) .offer-photo {
   border-color: #d5edba;
 }
-.option-a .offer-card:nth-child(3) .offer-photo {
+.option-a .offer-card:nth-child(4) .offer-photo {
   border-color: #ffd2dd;
 }
-.option-a .offer-card:nth-child(4) .offer-photo {
+.option-a .offer-card:nth-child(3) .offer-photo {
   border-color: #cfe3f5;
 }
 .offer-photo img {
