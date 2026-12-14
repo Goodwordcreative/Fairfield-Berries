@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. The Blog page was removed at the farm's request on
+# 15 December 2026, so old links to it go to the home page instead of a 404.
+/blog       /  301
+/blog.html  /  301
