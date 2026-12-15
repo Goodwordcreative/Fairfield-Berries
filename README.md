@@ -16,11 +16,11 @@ Preview: https://fairfield-berries.pages.dev/ (Cloudflare Pages builds `main` he
 | `prices.html` | Prices |
 | `farm-shop.html` | Farm Shop |
 | `gallery.html` | Gallery (tap a photo to open it bigger) |
-| `blog.html` | Blog (with the live Facebook feed beside it) |
 | `find-us.html` | Find Us (map, contact form) |
 | `faq.html` | FAQ |
 | `404.html` | Shown when someone visits a page that doesn't exist |
-| `blog-post-template.html` | Starting point for a new blog post. Not linked anywhere. |
+
+The Blog page and its post template were removed on 15 December 2026 at the farm's request; `/blog` now redirects to the home page (see `_redirects`). They are still in the git history if the farm ever wants a blog back.
 
 The menu is copied into every page, so **if you change the menu, change it on every page**. The same goes for the footer.
 
@@ -46,28 +46,9 @@ The site also has `sitemap.xml` (a list of every page for Google) and `robots.tx
 
 Photos were resized from phone originals (up to 9 MB each) to at most 2000 px, about 0.3 to 0.9 MB. Fast pages rank better and load better on farm-road mobile signal. Please resize new photos before adding them: 2000 px on the long edge is plenty. The gallery uses smaller copies from `public/images/thumbs/`.
 
-## Still to come from Elise
-
-As of 3 December no page says "to be confirmed": Bridget's pages carry Elise's opening hours, prices and story. Still open:
-- Whether Specials should be its own page or posts on the Blog
-
-## Adding a blog post
-
-1. Copy `blog-post-template.html` and name the copy `blog-<short-name>.html`, for example `blog-strawberries-are-ready.html`.
-2. In the copy, change the `<title>`, the description, the canonical link, the date, the heading and the words. Then delete the line marked `TEMPLATE ONLY`.
-3. On `blog.html`, copy the commented-out `<article class="post-card">` example. Fill it in, put it under "Latest posts", and remove the "No posts yet" paragraph.
-4. Add a `<url>` line for the post in `sitemap.xml`.
-
 ## The Facebook feed
 
-The live feed uses Facebook's Page Plugin (an `<iframe>`), which updates itself whenever the farm posts. **It's switched off for now.** For facebook.com/fairfieldberries, Facebook only sends the Page header and no posts. The same code shows posts for other Pages, so the cause is a setting on the Page itself, most likely an age or country restriction.
-
-Until that's fixed, the blog shows a "Fairfield Berries on Facebook" panel with a link to the page. To switch the feed back on, once Elise has checked Settings > Page setup > Age and Country restrictions on the Facebook page:
-
-1. In `blog.html`, find the comment `LIVE FEED SWITCHED OFF`.
-2. Delete the `<div class="social-panel fb-follow">` panel under it.
-3. Remove the `<!--` and `-->` around the `<div class="fb-feed">` block.
-4. Check it shows posts in a browser. Some browsers and ad blockers hide Facebook, so a link to the page always shows underneath.
+The live Facebook feed (Facebook's Page Plugin) was built into the Blog page, which has since been removed. Facebook only sent the Page header and no posts for facebook.com/fairfieldberries, most likely because of an age or country restriction on the Page (Settings > Page setup). The code is in the git history (commit `d3e3a77`) if it's wanted somewhere else later.
 
 ## Launch checklist
 
@@ -76,7 +57,7 @@ Already done: every canonical link, share tag, the business details, `sitemap.xm
 On launch day:
 
 1. Connect the domain: in Cloudflare, add `fairfieldberries.co.nz` and `www.fairfieldberries.co.nz` as custom domains on the `fairfield-berries` Pages project, with `www` redirecting to the bare domain.
-2. Merge the `josh/launch-switch` pull request. It deletes the `<meta name="robots" content="noindex, nofollow">` line from every page (keeping it on `404.html` and `blog-post-template.html`).
+2. Done 15 December 2026 (pull request #11): merged the `josh/launch-switch` pull request. It deleted the `<meta name="robots" content="noindex, nofollow">` line from every page (keeping it on `404.html`).
 3. Turn off GitHub Pages for this repository (Settings > Pages), so the old `goodwordcreative.github.io` copy stops being a second version of the site.
 4. Send a test message from the Find Us form on the real domain. FormSubmit emails fairfieldberries@gmail.com a one-time "activate" link; click it, and messages flow from then on.
 5. Submit the sitemap in Google Search Console, turn on Cloudflare Web Analytics for the Pages project, and update the website link on the Google Business Profile and the Facebook and Instagram pages.
