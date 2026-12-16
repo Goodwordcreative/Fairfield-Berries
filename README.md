@@ -44,7 +44,7 @@ Every page has:
 
 The site also has `sitemap.xml` (a list of every page for Google) and `robots.txt`.
 
-Photos were resized from phone originals (up to 9 MB each) to at most 2000 px, about 0.3 to 0.9 MB. Fast pages rank better and load better on farm-road mobile signal. Please resize new photos before adding them: 2000 px on the long edge is plenty. The gallery uses smaller copies from `public/images/thumbs/`.
+Photos were resized from phone originals (up to 9 MB each) to at most 2000 px, about 0.3 to 0.9 MB. Fast pages rank better and load better on farm-road mobile signal. Please resize new photos before adding them: 2000 px on the long edge is plenty. The gallery grid uses smaller copies from `public/images/thumbs/` (about 720px), and the cards and carousels use 800px copies from `public/images/800/` through `srcset`. When you add a photo, add a copy to the matching folder too.
 
 ## The Facebook feed
 
